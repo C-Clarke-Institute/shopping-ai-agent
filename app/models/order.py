@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from decimal import Decimal
 
 from sqlalchemy import String, ForeignKey, DECIMAL, Numeric, DateTime
@@ -23,7 +23,7 @@ class Order(Base) :
 
     total_amount : Mapped[Decimal] = mapped_column(Numeric(10,2),nullable=False)
 
-    created_at : Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    created_at : Mapped[datetime] = mapped_column(DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
 
     estimated_delivery: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
