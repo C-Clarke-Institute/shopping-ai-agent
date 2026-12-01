@@ -9,7 +9,7 @@ tools = [
 ]
 
 
-llm = ChatOpenAI(model=settings.openai_model, temperature=0)
+llm = ChatOpenAI(model=settings.openai_model, temperature=0,api_key=settings.openai_api_key)
 
 llm_with_tools = llm.bind_tools(tools)
 
@@ -39,7 +39,7 @@ Instructions:
 def assistant_node(state):
 
     messages = [
-        SystemMessage(content=SYSTEM_PROMPT),*state["message"]
+        SystemMessage(content=SYSTEM_PROMPT),*state["messages"]
     ]
 
     response = llm_with_tools.invoke(messages)

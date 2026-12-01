@@ -7,7 +7,7 @@ app = FastAPI(title="AI Customer Support",
               version="1.0.0")
 
 app.include_router(chat_router)
-
+@app.get("/health")
 def health_check():
 
     return {
