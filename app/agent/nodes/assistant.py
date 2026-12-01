@@ -9,7 +9,8 @@ tools = [
 ]
 
 
-llm = ChatOpenAI(model=settings.openai_model, temperature=0,api_key=settings.openai_api_key)
+llm = ChatOpenAI(model=settings.llm_model, temperature=0,
+                 api_key=settings.groq_api_key,base_url="https://api.groq.com/openai/v1")
 
 llm_with_tools = llm.bind_tools(tools)
 
