@@ -9,6 +9,7 @@ alembic
 pydantic
 pydantic-settings
 python-dotenv
+pydantic[email]
 
 langchain
 langchain-openai
