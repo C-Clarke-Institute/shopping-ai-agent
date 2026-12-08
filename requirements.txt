@@ -14,3 +14,11 @@ pydantic[email]
 langchain
 langchain-openai
 langgraph
+
+langgraph-checkpoint-postgres
+psycopg[binary,pool]
+
+
+
+
+
